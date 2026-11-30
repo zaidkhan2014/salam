@@ -27,8 +27,10 @@ import {
   UserMinus,
   UserX,
   UsersRound,
+  LineChart,
 } from 'lucide-react'
 import { useAuth } from '@/features/auth/useAuth'
+import { isSalesAgent } from '@/features/auth/session'
 import { useAdminVipPendingCount } from '@/hooks/api/useAdminVip'
 import { cn } from '@/lib/cn'
 import { formatVipPendingBadge } from '@/pages/vip/vipConstants'
@@ -62,6 +64,7 @@ const links = [
   { to: routes.matchedUsers, label: 'Matched Users', icon: Heart },
   { to: routes.vip, label: 'VIP Customers', icon: Crown, showVipBadge: true },
   { to: routes.deletedAccounts, label: 'Deleted Accounts', icon: UserX },
+  { to: routes.performance, label: 'Performance', icon: LineChart, hideForAgent: true },
 ] as const
 
 function VipPendingBadge({ count, compact }: { count: number; compact?: boolean }) {
@@ -84,9 +87,11 @@ function VipPendingBadge({ count, compact }: { count: number; compact?: boolean 
 
 export function AppShell() {
   const navigate = useNavigate()
-  const { logout } = useAuth()
+  const { logout, session } = useAuth()
+  const agent = isSalesAgent(session)
   const pendingQuery = useAdminVipPendingCount()
   const pendingCount = pendingQuery.isLoading ? 0 : (pendingQuery.data ?? 0)
+  const visibleLinks = links.filter((item) => !('hideForAgent' in item && item.hideForAgent && agent))
 
   return (
     <div className="min-h-screen min-w-0 bg-slate-50 md:grid md:grid-cols-[240px_minmax(0,1fr)]">
@@ -94,7 +99,7 @@ export function AppShell() {
         <div className="min-w-0 md:min-h-0 md:flex-1 md:overflow-y-auto">
           <h2 className="mb-4 text-lg font-semibold text-slate-900">Admin Panel</h2>
           <nav className="hidden space-y-1 md:block">
-            {links.map((item) => (
+            {visibleLinks.map((item) => (
               <NavLink
                 key={item.to}
                 to={item.to}
@@ -131,7 +136,7 @@ export function AppShell() {
       <main className="min-w-0 p-4 md:p-6">
         <div className="mx-auto w-full min-w-0 max-w-7xl">
           <div className="mb-4 flex gap-2 overflow-x-auto md:hidden">
-            {links.map((item) => (
+            {visibleLinks.map((item) => (
               <NavLink
                 key={`mobile-${item.to}`}
                 to={item.to}

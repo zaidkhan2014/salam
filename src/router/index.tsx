@@ -33,8 +33,8 @@ const ReportDetailPage = lazy(() => import('@/pages/reports/ReportDetailPage'))
 const SalesPage = lazy(() => import('@/pages/sales/SalesPage'))
 const SalesFollowUpsPage = lazy(() => import('@/pages/sales/SalesFollowUpsPage'))
 const SalesConversionsPage = lazy(() => import('@/pages/sales/SalesConversionsPage'))
-const SalesPerformancePage = lazy(() => import('@/pages/sales/SalesPerformancePage'))
 const SalesLeadDetailPage = lazy(() => import('@/pages/sales/SalesLeadDetailPage'))
+const PerformancePage = lazy(() => import('@/pages/performance/PerformancePage'))
 const VipCustomersPage = lazy(() => import('@/pages/vip/VipCustomersPage'))
 const VipFollowUpsPage = lazy(() => import('@/pages/vip/VipFollowUpsPage'))
 const VipLeadDetailPage = lazy(() => import('@/pages/vip/VipLeadDetailPage'))
@@ -43,16 +43,12 @@ const DeletedAccountsFollowUpsPage = lazy(() => import('@/pages/deleted-accounts
 const DeletedAccountsConversionsPage = lazy(
   () => import('@/pages/deleted-accounts/DeletedAccountsConversionsPage'),
 )
-const DeletedAccountsPerformancePage = lazy(
-  () => import('@/pages/deleted-accounts/DeletedAccountsPerformancePage'),
-)
 const DeletedAccountsLeadDetailPage = lazy(
   () => import('@/pages/deleted-accounts/DeletedAccountsLeadDetailPage'),
 )
 const ActiveUsersPage = lazy(() => import('@/pages/active-users/ActiveUsersPage'))
 const ActiveUsersFollowUpsPage = lazy(() => import('@/pages/active-users/ActiveUsersFollowUpsPage'))
 const ActiveUsersConversionsPage = lazy(() => import('@/pages/active-users/ActiveUsersConversionsPage'))
-const ActiveUsersPerformancePage = lazy(() => import('@/pages/active-users/ActiveUsersPerformancePage'))
 const ActiveUsersLeadDetailPage = lazy(() => import('@/pages/active-users/ActiveUsersLeadDetailPage'))
 const MatchedUsersPage = lazy(() => import('@/pages/matched-users/MatchedUsersPage'))
 
@@ -121,20 +117,21 @@ export const router = createBrowserRouter([
           { path: routes.sales.slice(1), element: <SalesPage /> },
           { path: 'sales/follow-ups', element: <SalesFollowUpsPage /> },
           { path: 'sales/conversions', element: <SalesConversionsPage /> },
-          { path: 'sales/performance', element: <SalesPerformancePage /> },
+          { path: 'sales/performance', element: <Navigate to={routes.performance} replace /> },
           { path: 'sales/:userId', element: <SalesLeadDetailPage /> },
+          { path: routes.performance.slice(1), element: <PerformancePage /> },
           { path: routes.vip.slice(1), element: <VipCustomersPage /> },
           { path: 'vip/follow-ups', element: <VipFollowUpsPage /> },
           { path: 'vip/:userId', element: <VipLeadDetailPage /> },
           { path: routes.deletedAccounts.slice(1), element: <DeletedAccountsPage /> },
           { path: 'deleted-accounts/follow-ups', element: <DeletedAccountsFollowUpsPage /> },
           { path: 'deleted-accounts/conversions', element: <DeletedAccountsConversionsPage /> },
-          { path: 'deleted-accounts/performance', element: <DeletedAccountsPerformancePage /> },
+          { path: 'deleted-accounts/performance', element: <Navigate to={routes.performance} replace /> },
           { path: 'deleted-accounts/:userId', element: <DeletedAccountsLeadDetailPage /> },
           { path: routes.activeUsers.slice(1), element: <ActiveUsersPage /> },
           { path: 'active-users/follow-ups', element: <ActiveUsersFollowUpsPage /> },
           { path: 'active-users/conversions', element: <ActiveUsersConversionsPage /> },
-          { path: 'active-users/performance', element: <ActiveUsersPerformancePage /> },
+          { path: 'active-users/performance', element: <Navigate to={routes.performance} replace /> },
           { path: 'active-users/:userId', element: <ActiveUsersLeadDetailPage /> },
           { path: routes.matchedUsers.slice(1), element: <MatchedUsersPage /> },
         ],

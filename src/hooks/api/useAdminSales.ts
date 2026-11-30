@@ -5,7 +5,6 @@ import { cleanQueryParams } from '@/api/params'
 import type {
   AdminMetricsResponse,
   AdminSalesActivitySearchResponse,
-  AdminSalesAgentPerformanceResponse,
   AdminSalesConversionSearchResponse,
   AdminSalesLeadDetailResponse,
   AdminSalesLeadSearchResponse,
@@ -15,7 +14,6 @@ import type {
   CreateAdminSalesCommunicationRequest,
   CreateAdminSalesSavedViewRequest,
   SalesActivitiesFilters,
-  SalesAgentPerformanceFilters,
   SalesConversionsFilters,
   SalesFollowUpsFilters,
   SalesSummaryFilters,
@@ -97,19 +95,6 @@ export function useAdminSalesConversions(filters: SalesConversionsFilters) {
       const response = await adminClient.get<AdminSalesConversionSearchResponse>(adminEndpoints.sales.conversions, {
         params: cleanQueryParams(filters),
       })
-      return response.data
-    },
-  })
-}
-
-export function useAdminSalesAgentPerformance(filters: SalesAgentPerformanceFilters) {
-  return useQuery({
-    queryKey: ['admin-sales-agent-performance', filters],
-    queryFn: async () => {
-      const response = await adminClient.get<AdminSalesAgentPerformanceResponse>(
-        adminEndpoints.sales.agentPerformance,
-        { params: cleanQueryParams(filters) },
-      )
       return response.data
     },
   })

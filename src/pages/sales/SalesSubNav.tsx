@@ -8,7 +8,6 @@ const links: Array<{ to: string; label: string; end: boolean; hideForAgent?: boo
   { to: routes.sales, label: 'Leads', end: true },
   { to: routes.salesFollowUps, label: 'Follow-ups', end: false },
   { to: routes.salesConversions, label: 'Conversions', end: false },
-  { to: routes.salesPerformance, label: 'Performance', end: false, hideForAgent: true },
 ]
 
 export function SalesSubNav() {

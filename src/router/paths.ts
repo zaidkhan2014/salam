@@ -27,20 +27,24 @@ export const routes = {
   sales: '/sales',
   salesFollowUps: '/sales/follow-ups',
   salesConversions: '/sales/conversions',
-  salesPerformance: '/sales/performance',
+  /** @deprecated redirects to {@link routes.performance} */
+  salesPerformance: '/performance',
   salesLeadDetail: (userId: string) => `/sales/${userId}`,
+  performance: '/performance',
   vip: '/vip',
   vipFollowUps: '/vip/follow-ups',
   vipLeadDetail: (userId: string) => `/vip/${userId}`,
   deletedAccounts: '/deleted-accounts',
   deletedAccountsFollowUps: '/deleted-accounts/follow-ups',
   deletedAccountsConversions: '/deleted-accounts/conversions',
-  deletedAccountsPerformance: '/deleted-accounts/performance',
+  /** @deprecated redirects to {@link routes.performance} */
+  deletedAccountsPerformance: '/performance',
   deletedAccountsLeadDetail: (userId: string) => `/deleted-accounts/${userId}`,
   activeUsers: '/active-users',
   activeUsersFollowUps: '/active-users/follow-ups',
   activeUsersConversions: '/active-users/conversions',
-  activeUsersPerformance: '/active-users/performance',
+  /** @deprecated redirects to {@link routes.performance} */
+  activeUsersPerformance: '/performance',
   activeUsersLeadDetail: (userId: string) => `/active-users/${userId}`,
   matchedUsers: '/matched-users',
 } as const

@@ -8,7 +8,6 @@ const links: Array<{ to: string; label: string; end: boolean; hideForAgent?: boo
   { to: routes.deletedAccounts, label: 'Leads', end: true },
   { to: routes.deletedAccountsFollowUps, label: 'Follow-ups', end: false },
   { to: routes.deletedAccountsConversions, label: 'Conversions', end: false },
-  { to: routes.deletedAccountsPerformance, label: 'Performance', end: false, hideForAgent: true },
 ]
 
 export function DeletedAccountsSubNav() {

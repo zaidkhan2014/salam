@@ -1193,16 +1193,16 @@ export interface SalesLeadsFilters {
   /** Same semantics as GET /users/search on user_profiles */
   profileStatus?: ProfileStatus
   accountStatus?: AccountStatus
-  /** Exact match on basicDetails.gender (trimmed) */
-  gender?: string
+  /** Multi-select exact match on basicDetails.gender */
+  gender?: string[]
   /** Maximum birth year (inclusive) — born on or before Dec 31 of that year */
   birthYear?: number
-  /** Exact match on basicDetails.maritalStatus (trimmed, case-sensitive) */
-  maritalStatus?: string
-  /** Exact match on faithPractice.sect (label) */
-  sect?: string
-  /** Exact match on faithPractice.caste (label) */
-  caste?: string
+  /** Multi-select exact match on basicDetails.maritalStatus */
+  maritalStatus?: string[]
+  /** Multi-select exact match on faithPractice.sect (label) */
+  sect?: string[]
+  /** Multi-select exact match on faithPractice.caste (label) */
+  caste?: string[]
   /** SELF | NON_SELF — omit for Any */
   profileCreatedFor?: ProfileCreatedForFilter
   /** AVAILABLE | NOT_AVAILABLE — omit for Any */
@@ -1213,8 +1213,8 @@ export interface SalesLeadsFilters {
   profession?: string[]
   /** Exact match on basicDetails.country (display name, e.g. India) */
   country?: string
-  state?: string
-  city?: string
+  state?: string[]
+  city?: string[]
   /** Hardcoded band id e.g. INC_IN_30_40 — see salesIncomeBands.ts */
   minIncomeBandId?: string
   pool?: boolean
@@ -1332,10 +1332,10 @@ export interface VipLeadsFilters {
   followUpStart?: IsoInstant
   followUpEnd?: IsoInstant
   query?: string
-  /** Exact match on faithPractice.sect (label) */
-  sect?: string
-  /** Exact match on faithPractice.caste (label) */
-  caste?: string
+  /** Multi-select exact match on faithPractice.sect (label) */
+  sect?: string[]
+  /** Multi-select exact match on faithPractice.caste (label) */
+  caste?: string[]
   assignedToAdminId?: string
   assignedToMe?: boolean
   pool?: boolean
@@ -1369,6 +1369,14 @@ export interface SalesConversionsFilters {
 export interface SalesAgentPerformanceFilters {
   start?: IsoInstant
   end?: IsoInstant
+  scope?: SalesMetricsScope
+  employeeId?: string
+}
+
+/** IST calendar dates (`yyyy-MM-dd`) for the top-level Performance hub. */
+export interface PerformanceDateFilters {
+  from?: string
+  to?: string
   scope?: SalesMetricsScope
   employeeId?: string
 }

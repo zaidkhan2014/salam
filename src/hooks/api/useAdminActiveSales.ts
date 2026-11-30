@@ -7,7 +7,6 @@ import type {
   AdminActiveSalesLeadSearchResponse,
   AdminMetricsResponse,
   AdminSalesActivitySearchResponse,
-  AdminSalesAgentPerformanceResponse,
   AdminSalesConversionSearchResponse,
   AdminSalesSavedViewSearchResponse,
   AdminSalesSavedViewSummary,
@@ -16,7 +15,6 @@ import type {
   CreateAdminSalesSavedViewRequest,
   ActiveSalesLeadsFilters,
   SalesActivitiesFilters,
-  SalesAgentPerformanceFilters,
   SalesConversionsFilters,
   SalesFollowUpsFilters,
   SalesSummaryFilters,
@@ -98,19 +96,6 @@ export function useAdminActiveSalesConversions(filters: SalesConversionsFilters)
     queryFn: async () => {
       const response = await adminClient.get<AdminSalesConversionSearchResponse>(
         adminEndpoints.salesActive.conversions,
-        { params: cleanQueryParams(filters) },
-      )
-      return response.data
-    },
-  })
-}
-
-export function useAdminActiveSalesAgentPerformance(filters: SalesAgentPerformanceFilters) {
-  return useQuery({
-    queryKey: ['admin-active-sales-agent-performance', filters],
-    queryFn: async () => {
-      const response = await adminClient.get<AdminSalesAgentPerformanceResponse>(
-        adminEndpoints.salesActive.agentPerformance,
         { params: cleanQueryParams(filters) },
       )
       return response.data

@@ -81,6 +81,11 @@ describe('adminEndpoints', () => {
     expect(adminEndpoints.sales.summary).toBe('/api/admin/sales/summary')
   })
 
+  it('creates performance endpoints', () => {
+    expect(adminEndpoints.performance.agents).toBe('/api/admin/performance/agents')
+    expect(adminEndpoints.performance.summary).toBe('/api/admin/performance/summary')
+  })
+
   it('creates deleted sales endpoints', () => {
     expect(adminEndpoints.salesDeleted.leads).toBe('/api/admin/sales/deleted/leads')
     expect(adminEndpoints.salesDeleted.detail('user-1')).toBe('/api/admin/sales/deleted/leads/user-1')

@@ -41,6 +41,31 @@ export function parseSalesMaritalStatus(raw: string | null | undefined): string 
   return SALES_MARITAL_STATUS_SET.has(raw) ? raw : ''
 }
 
+export function parseSalesMaritalStatuses(raw: string[]): string[] {
+  const out: string[] = []
+  for (const value of raw) {
+    const parsed = parseSalesMaritalStatus(value)
+    if (parsed && !out.includes(parsed)) out.push(parsed)
+  }
+  return out
+}
+
+/** Exact match values for basicDetails.gender. */
+export const SALES_GENDER_OPTIONS = ['Male', 'Female'] as const
+
+const SALES_GENDER_SET = new Set<string>(SALES_GENDER_OPTIONS)
+
+export function parseSalesGenders(raw: string[]): string[] {
+  const out: string[] = []
+  for (const value of raw) {
+    const trimmed = value?.trim()
+    if (trimmed && SALES_GENDER_SET.has(trimmed) && !out.includes(trimmed)) {
+      out.push(trimmed)
+    }
+  }
+  return out
+}
+
 /** Query filter for basicDetails.profileCreatedFor buckets (omit = Any). */
 export const PROFILE_CREATED_FOR_FILTER_OPTIONS = [
   { value: 'SELF', label: 'Self' },

@@ -1,12 +1,18 @@
 import type { AccountStatus, AdminSalesStatus, ProfileStatus, SalesLeadsFilters } from '@/api/types'
 import { findFallbackCountryByIso2, findFallbackCountryByName } from '@/data/fallbackCountries'
-import { birthYearForLeadsApi, parseBioFilter, parseProfileCreatedForFilter, parseSalesMaritalStatus } from '@/pages/sales/salesConstants'
+import {
+  birthYearForLeadsApi,
+  parseBioFilter,
+  parseProfileCreatedForFilter,
+  parseSalesGenders,
+  parseSalesMaritalStatuses,
+} from '@/pages/sales/salesConstants'
 import {
   parseSalesEducationLabels,
   parseSalesProfessionLabels,
 } from '@/pages/sales/salesEducationProfession'
 import { isValidMinIncomeBandId } from '@/pages/sales/salesIncomeBands'
-import { parseSalesCasteLabel, parseSalesSectLabel } from '@/pages/sales/salesSectCaste'
+import { parseSalesCasteLabels, parseSalesSectLabels } from '@/pages/sales/salesSectCaste'
 import { toUtcIso } from '@/utils/date'
 
 /** sessionStorage key for last Sales list query string (no leading `?`). */
@@ -36,19 +42,19 @@ export interface SalesListUrlState {
   query: string
   accountStatus: AccountStatus | 'ANY'
   profileStatus: ProfileStatus | 'ANY'
-  gender: string
+  gender: string[]
   birthYear: string
-  maritalStatus: string
-  sect: string
-  caste: string
+  maritalStatus: string[]
+  sect: string[]
+  caste: string[]
   profileCreatedFor: string
   bio: string
   education: string[]
   profession: string[]
   country: string
   countryIso: string
-  state: string
-  city: string
+  state: string[]
+  city: string[]
   minIncomeBandId: string
   pool: '' | 'true'
   assignedToMe: '' | 'true'
@@ -68,19 +74,19 @@ export const defaultSalesListUrlState = (): SalesListUrlState => ({
   query: '',
   accountStatus: 'ACTIVE',
   profileStatus: 'APPROVED',
-  gender: '',
+  gender: [],
   birthYear: '',
-  maritalStatus: '',
-  sect: '',
-  caste: '',
+  maritalStatus: [],
+  sect: [],
+  caste: [],
   profileCreatedFor: '',
   bio: '',
   education: [],
   profession: [],
   country: '',
   countryIso: '',
-  state: '',
-  city: '',
+  state: [],
+  city: [],
   minIncomeBandId: '',
   pool: '',
   assignedToMe: '',
@@ -150,19 +156,19 @@ export function parseSalesListSearchParams(searchParams: URLSearchParams): Sales
     query: searchParams.get('query') ?? '',
     accountStatus,
     profileStatus,
-    gender: searchParams.get('gender') ?? '',
+    gender: parseSalesGenders(searchParams.getAll('gender')),
     birthYear: searchParams.get('birthYear') ?? '',
-    maritalStatus: parseSalesMaritalStatus(searchParams.get('maritalStatus')),
-    sect: parseSalesSectLabel(searchParams.get('sect')),
-    caste: parseSalesCasteLabel(searchParams.get('caste')),
+    maritalStatus: parseSalesMaritalStatuses(searchParams.getAll('maritalStatus')),
+    sect: parseSalesSectLabels(searchParams.getAll('sect')),
+    caste: parseSalesCasteLabels(searchParams.getAll('caste')),
     profileCreatedFor: parseProfileCreatedForFilter(searchParams.get('profileCreatedFor')),
     bio: parseBioFilter(searchParams.get('bio')),
     education: parseSalesEducationLabels(searchParams.getAll('education')),
     profession: parseSalesProfessionLabels(searchParams.getAll('profession')),
     country,
     countryIso,
-    state: searchParams.get('state') ?? '',
-    city: searchParams.get('city') ?? '',
+    state: searchParams.getAll('state').map((v) => v.trim()).filter(Boolean),
+    city: searchParams.getAll('city').map((v) => v.trim()).filter(Boolean),
     minIncomeBandId,
     pool: parseTriFlag(searchParams.get('pool')),
     assignedToMe: parseTriFlag(searchParams.get('assignedToMe')),
@@ -187,11 +193,11 @@ export function toSalesListSearchParams(state: SalesListUrlState): URLSearchPara
   if (state.query) p.set('query', state.query)
   if (state.accountStatus !== defaults.accountStatus) p.set('accountStatus', state.accountStatus)
   if (state.profileStatus !== defaults.profileStatus) p.set('profileStatus', state.profileStatus)
-  if (state.gender.trim()) p.set('gender', state.gender)
+  for (const label of state.gender) p.append('gender', label)
   if (state.birthYear.trim()) p.set('birthYear', state.birthYear.trim())
-  if (state.maritalStatus.trim()) p.set('maritalStatus', state.maritalStatus)
-  if (state.sect.trim()) p.set('sect', state.sect)
-  if (state.caste.trim()) p.set('caste', state.caste)
+  for (const label of state.maritalStatus) p.append('maritalStatus', label)
+  for (const label of state.sect) p.append('sect', label)
+  for (const label of state.caste) p.append('caste', label)
   if (state.profileCreatedFor.trim()) p.set('profileCreatedFor', state.profileCreatedFor)
   if (state.bio.trim()) p.set('bio', state.bio)
   for (const label of state.education) {
@@ -202,8 +208,8 @@ export function toSalesListSearchParams(state: SalesListUrlState): URLSearchPara
   }
   if (state.country.trim()) p.set('country', state.country)
   if (state.countryIso.trim()) p.set('countryIso', state.countryIso)
-  if (state.state.trim()) p.set('state', state.state)
-  if (state.city.trim()) p.set('city', state.city)
+  for (const label of state.state) p.append('state', label)
+  for (const label of state.city) p.append('city', label)
   if (isValidMinIncomeBandId(state.minIncomeBandId)) p.set('minIncomeBandId', state.minIncomeBandId)
   if (state.pool === 'true') p.set('pool', 'true')
   if (state.assignedToMe === 'true') p.set('assignedToMe', 'true')
@@ -231,18 +237,18 @@ export function salesListStateToApiFilters(parsed: SalesListUrlState, pageSize: 
     query: parsed.query.trim() || undefined,
     accountStatus: parsed.accountStatus === 'ANY' ? undefined : parsed.accountStatus,
     profileStatus: parsed.profileStatus === 'ANY' ? undefined : parsed.profileStatus,
-    gender: parsed.gender.trim() || undefined,
+    gender: parsed.gender.length > 0 ? parsed.gender : undefined,
     birthYear: birthYearForLeadsApi(parsed.birthYear),
-    maritalStatus: parsed.maritalStatus.trim() || undefined,
-    sect: parsed.sect.trim() || undefined,
-    caste: parsed.caste.trim() || undefined,
+    maritalStatus: parsed.maritalStatus.length > 0 ? parsed.maritalStatus : undefined,
+    sect: parsed.sect.length > 0 ? parsed.sect : undefined,
+    caste: parsed.caste.length > 0 ? parsed.caste : undefined,
     profileCreatedFor: parseProfileCreatedForFilter(parsed.profileCreatedFor) || undefined,
     bio: parseBioFilter(parsed.bio) || undefined,
     education: parsed.education.length > 0 ? parsed.education : undefined,
     profession: parsed.profession.length > 0 ? parsed.profession : undefined,
     country: parsed.country.trim() || undefined,
-    state: parsed.state.trim() || undefined,
-    city: parsed.city.trim() || undefined,
+    state: parsed.state.length > 0 ? parsed.state : undefined,
+    city: parsed.city.length > 0 ? parsed.city : undefined,
     minIncomeBandId: isValidMinIncomeBandId(parsed.minIncomeBandId) ? parsed.minIncomeBandId : undefined,
     pool: parsed.pool === 'true' ? true : undefined,
     assignedToMe: parsed.assignedToMe === 'true' ? true : undefined,

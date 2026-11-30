@@ -8,7 +8,6 @@ const links: Array<{ to: string; label: string; end: boolean; hideForAgent?: boo
   { to: routes.activeUsers, label: 'Leads', end: true },
   { to: routes.activeUsersFollowUps, label: 'Follow-ups', end: false },
   { to: routes.activeUsersConversions, label: 'Conversions', end: false },
-  { to: routes.activeUsersPerformance, label: 'Performance', end: false, hideForAgent: true },
 ]
 
 export function ActiveUsersSubNav() {
