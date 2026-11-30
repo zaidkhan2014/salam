@@ -14,6 +14,11 @@ import { formatDateTime } from '@/utils/format'
 
 const PAGE_SIZE = 20
 const buckets = ['due_today', 'overdue', 'upcoming'] as const
+const bucketLabels: Record<(typeof buckets)[number], string> = {
+  due_today: 'Due today',
+  overdue: 'Overdue',
+  upcoming: 'Next 7 days',
+}
 
 export default function ActiveUsersFollowUpsPage() {
   const [bucket, setBucket] = useState<(typeof buckets)[number]>('due_today')
@@ -35,7 +40,7 @@ export default function ActiveUsersFollowUpsPage() {
 
   return (
     <section className="min-w-0 space-y-4">
-      <PageHeader title="Active Users Follow-ups" description="Follow-ups for active-user sales leads." />
+      <PageHeader title="Active Users Follow-ups" description="Follow-ups for active-user sales leads, by IST day." />
       <ActiveUsersSubNav />
 
       <div className="flex flex-wrap gap-2">
@@ -44,7 +49,7 @@ export default function ActiveUsersFollowUpsPage() {
             key={item}
             type="button"
             className={cn(
-              'rounded-full border px-3 py-1 text-sm capitalize',
+              'rounded-full border px-3 py-1 text-sm',
               bucket === item ? 'border-slate-900 bg-slate-900 text-white' : 'border-slate-200 text-slate-600',
             )}
             onClick={() => {
@@ -52,7 +57,7 @@ export default function ActiveUsersFollowUpsPage() {
               setPage(0)
             }}
           >
-            {item.replace(/_/g, ' ')}
+            {bucketLabels[item]}
           </button>
         ))}
         <button

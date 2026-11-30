@@ -19,6 +19,7 @@ import type {
   SalesAgentPerformanceFilters,
   SalesConversionsFilters,
   SalesFollowUpsFilters,
+  SalesSummaryFilters,
   UpdateAdminSalesSavedViewRequest,
   UpdateSalesFollowUpRequest,
   UpdateSalesNoteRequest,
@@ -38,7 +39,8 @@ export function useAdminDeletedSalesLeads(filters: DeletedSalesLeadsFilters) {
   })
 }
 
-export function useAdminDeletedSalesSummary(filters: Pick<DeletedSalesLeadsFilters, 'start' | 'end'>) {
+/** Omit scope for the company-wide view; `scope=employee&employeeId=…` for one employee's pipeline. */
+export function useAdminDeletedSalesSummary(filters: SalesSummaryFilters) {
   return useQuery({
     queryKey: ['admin-deleted-sales-summary', filters],
     queryFn: async () => {

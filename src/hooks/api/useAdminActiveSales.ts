@@ -19,6 +19,7 @@ import type {
   SalesAgentPerformanceFilters,
   SalesConversionsFilters,
   SalesFollowUpsFilters,
+  SalesSummaryFilters,
   UpdateAdminSalesSavedViewRequest,
   UpdateSalesFollowUpRequest,
   UpdateSalesNoteRequest,
@@ -38,7 +39,8 @@ export function useAdminActiveSalesLeads(filters: ActiveSalesLeadsFilters) {
   })
 }
 
-export function useAdminActiveSalesSummary(filters: Pick<ActiveSalesLeadsFilters, 'start' | 'end'>) {
+/** Omit scope for the company-wide view; `scope=employee&employeeId=…` for one employee's pipeline. */
+export function useAdminActiveSalesSummary(filters: SalesSummaryFilters) {
   return useQuery({
     queryKey: ['admin-active-sales-summary', filters],
     queryFn: async () => {

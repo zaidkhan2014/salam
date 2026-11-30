@@ -73,33 +73,29 @@ export function parseBioFilter(raw: string | null | undefined): '' | BioFilterOp
   return BIO_FILTER_SET.has(raw) ? (raw as BioFilterOption) : ''
 }
 
+/** Summary card labels keyed without the `sales_` / `active_sales_` / `deleted_sales_` prefix. */
 export const SALES_SUMMARY_METRIC_LABELS: Record<string, string> = {
-  sales_total_leads: 'Total leads',
-  sales_call_remaining: 'Call remaining',
-  sales_in_process: 'In process',
-  sales_already_called: 'Already called',
-  sales_call_not_picked: 'Call not picked',
-  sales_call_back_later: 'Call back later',
-  sales_interested: 'Interested',
-  sales_not_interested: 'Not interested',
-  sales_converted: 'Converted',
-  sales_follow_up_due_today: 'Follow-up due today',
-  sales_follow_up_overdue: 'Follow-up overdue',
-  active_sales_total_leads: 'Total leads',
-  active_sales_call_remaining: 'Call remaining',
-  active_sales_in_process: 'In process',
-  active_sales_already_called: 'Already called',
-  active_sales_call_not_picked: 'Call not picked',
-  active_sales_call_back_later: 'Call back later',
-  active_sales_interested: 'Interested',
-  active_sales_not_interested: 'Not interested',
-  active_sales_converted: 'Converted',
-  active_sales_follow_up_due_today: 'Follow-up due today',
-  active_sales_follow_up_overdue: 'Follow-up overdue',
+  total_leads: 'Total leads',
+  assigned_total: 'Leads in CRM',
+  live_pipeline: 'Live pipeline',
+  call_remaining: 'Call remaining',
+  in_process: 'In process',
+  already_called: 'Already called',
+  call_not_picked: 'Call not picked',
+  call_back_later: 'Call back later',
+  interested: 'Interested',
+  not_interested: 'Not interested',
+  converted: 'Converted',
+  follow_up_due_today: 'Follow-up due today (IST)',
+  follow_up_overdue: 'Follow-up overdue',
+  follow_up_upcoming: 'Follow-up next 7 days',
 }
 
+const SUMMARY_KEY_PREFIX = /^(active_sales_|deleted_sales_|sales_)/
+
 export function salesSummaryMetricLabel(key: string): string {
-  return SALES_SUMMARY_METRIC_LABELS[key] ?? key.replace(/_/g, ' ')
+  const base = key.replace(SUMMARY_KEY_PREFIX, '')
+  return SALES_SUMMARY_METRIC_LABELS[base] ?? base.replace(/_/g, ' ')
 }
 
 export const STATUSES_REQUIRING_OUTCOME_REASON: AdminSalesStatus[] = ['NOT_INTERESTED', 'CALL_NOT_PICKED']
