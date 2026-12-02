@@ -562,6 +562,7 @@ export type ProfileCreatedForFilter = 'SELF' | 'NON_SELF'
 
 /** Query filter for profile bio presence (omit = Any). */
 export type BioFilter = 'AVAILABLE' | 'NOT_AVAILABLE'
+export type PlatformFilter = 'IOS' | 'ANDROID'
 
 export interface AdminReviewQueueItem {
   userId: string
@@ -1207,6 +1208,8 @@ export interface SalesLeadsFilters {
   profileCreatedFor?: ProfileCreatedForFilter
   /** AVAILABLE | NOT_AVAILABLE — omit for Any */
   bio?: BioFilter
+  /** IOS | ANDROID — omit for Any */
+  platform?: PlatformFilter
   /** Exact labels; send as repeated query params */
   education?: string[]
   /** Exact labels; send as repeated query params */
