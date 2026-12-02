@@ -56,5 +56,22 @@ describe('GeoByGenderSection', () => {
     expect(screen.getByText('Top cities — Male')).toBeInTheDocument()
     expect(screen.getByText('Top states — Female')).toBeInTheDocument()
     expect(screen.getByText('Top states — Male')).toBeInTheDocument()
+    expect(screen.getAllByText(/all-time/).length).toBe(6)
+  })
+
+  it('shows the requested date range in chart subtitles', () => {
+    const data: AdminGeoByGenderResponse = {
+      maleTotal: 1,
+      femaleTotal: 1,
+      cities: { male: [], female: [] },
+      states: { male: [], female: [] },
+      start: '2026-01-01T00:00:00Z',
+      end: '2026-02-01T00:00:00Z',
+    }
+
+    render(<GeoByGenderSection query={makeSuccessQuery(data)} />)
+
+    expect(screen.queryByText(/all-time/)).not.toBeInTheDocument()
+    expect(screen.getAllByText(/ to /).length).toBe(6)
   })
 })

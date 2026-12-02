@@ -320,6 +320,9 @@ export interface AdminGeoByGenderResponse {
   femaleTotal: number
   cities: GeoGenderBreakdown
   states: GeoGenderBreakdown
+  /** Echo of the requested onboarding-completed range; absent/null means all-time. */
+  start?: string | null
+  end?: string | null
 }
 
 /** Expected metric keys from `GET …/analytics/otp` (each backed by auth_info timestamps). */
