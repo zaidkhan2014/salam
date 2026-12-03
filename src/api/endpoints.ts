@@ -115,6 +115,10 @@ export const adminEndpoints = {
     agents: `${ADMIN_API_BASE}/performance/agents`,
     summary: `${ADMIN_API_BASE}/performance/summary`,
   },
+  subscriptions: {
+    plans: `${ADMIN_API_BASE}/subscriptions/plans`,
+    grant: (userId: string) => `${ADMIN_API_BASE}/subscriptions/${userId}/grant`,
+  },
   vip: {
     leads: `${ADMIN_API_BASE}/vip/leads`,
     detail: (userId: string) => `${ADMIN_API_BASE}/vip/leads/${userId}`,

@@ -566,6 +566,7 @@ export type ProfileCreatedForFilter = 'SELF' | 'NON_SELF'
 /** Query filter for profile bio presence (omit = Any). */
 export type BioFilter = 'AVAILABLE' | 'NOT_AVAILABLE'
 export type PlatformFilter = 'IOS' | 'ANDROID'
+export type InterestReceivedFilter = 'RECEIVED' | 'NONE'
 
 export interface AdminReviewQueueItem {
   userId: string
@@ -1213,6 +1214,8 @@ export interface SalesLeadsFilters {
   bio?: BioFilter
   /** IOS | ANDROID — omit for Any */
   platform?: PlatformFilter
+  /** RECEIVED | NONE — omit for Any (Sales leads only) */
+  interestReceived?: InterestReceivedFilter
   /** Exact labels; send as repeated query params */
   education?: string[]
   /** Exact labels; send as repeated query params */
@@ -1391,4 +1394,46 @@ export interface SalesActivitiesFilters {
   type?: AdminSalesActivityType
   page?: number
   size?: number
+}
+
+/** Paywall v2 plan as returned by `GET /api/admin/subscriptions/plans`. */
+export interface AdminSubscriptionPlan {
+  id: string
+  tierCode: string | null
+  name: string
+  billingPeriod: 'WEEKLY' | 'MONTHLY' | string
+  billingPeriodCount: number
+  displayOrder: number
+  tierRank: number
+}
+
+export interface AdminSubscriptionPlanPeriod {
+  period: 'WEEKLY' | 'MONTHLY' | string
+  plans: AdminSubscriptionPlan[]
+}
+
+export interface AdminSubscriptionPlansResponse {
+  periods: AdminSubscriptionPlanPeriod[]
+}
+
+export interface AdminGrantSubscriptionRequest {
+  planId: string
+  /** Optional override; omit to end after one billing period. */
+  endAt?: string
+  reference?: string
+  note?: string
+}
+
+export interface AdminSubscriptionGrantResponse {
+  userId: string
+  subscriptionId: string
+  planId: string
+  planName: string
+  store: string
+  status: string
+  startAt: string
+  endAt: string
+  verifiedContactsRemaining: number
+  lifeTogetherAnalysisRemaining: number
+  subscribed: boolean
 }
