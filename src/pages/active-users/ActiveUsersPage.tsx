@@ -22,6 +22,7 @@ import { ActiveUsersSubNav } from '@/pages/active-users/ActiveUsersSubNav'
 import {
   ADMIN_SALES_STATUS_FILTER_OPTIONS,
   BIO_FILTER_OPTIONS,
+  INTEREST_RECEIVED_FILTER_OPTIONS,
   PLATFORM_FILTER_OPTIONS,
   PROFILE_CREATED_FOR_FILTER_OPTIONS,
   SALES_GENDER_OPTIONS,
@@ -335,6 +336,22 @@ export default function ActiveUsersPage() {
                 >
                   <option value="">Any</option>
                   {PLATFORM_FILTER_OPTIONS.map((option) => (
+                    <option key={option.value} value={option.value}>
+                      {option.label}
+                    </option>
+                  ))}
+                </Select>
+              </label>
+              <label className="block min-w-0 text-sm text-slate-600">
+                <span className="mb-1 block font-medium text-slate-800">Interest received</span>
+                <Select
+                  id="active-filter-interest-received"
+                  value={draft.interestReceived}
+                  onChange={(event) => patchDraft({ interestReceived: event.target.value, page: 0 })}
+                  aria-label="Filter by interest received"
+                >
+                  <option value="">Any</option>
+                  {INTEREST_RECEIVED_FILTER_OPTIONS.map((option) => (
                     <option key={option.value} value={option.value}>
                       {option.label}
                     </option>

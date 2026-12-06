@@ -1214,7 +1214,7 @@ export interface SalesLeadsFilters {
   bio?: BioFilter
   /** IOS | ANDROID — omit for Any */
   platform?: PlatformFilter
-  /** RECEIVED | NONE — omit for Any (Sales leads only) */
+  /** RECEIVED | NONE — omit for Any (live sales and active sales leads) */
   interestReceived?: InterestReceivedFilter
   /** Exact labels; send as repeated query params */
   education?: string[]

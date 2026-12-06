@@ -1,7 +1,7 @@
 import type { AdminSalesStatus, ActiveSalesLeadsFilters, ProfileStatus } from '@/api/types'
 import { findFallbackCountryByIso2, findFallbackCountryByName } from '@/data/fallbackCountries'
-import { birthYearForLeadsApi, parseBioFilter, parsePlatformFilter, parseProfileCreatedForFilter, parseSalesGenders,
-  parseSalesMaritalStatuses } from '@/pages/sales/salesConstants'
+import { birthYearForLeadsApi, parseBioFilter, parseInterestReceivedFilter, parsePlatformFilter,
+  parseProfileCreatedForFilter, parseSalesGenders, parseSalesMaritalStatuses } from '@/pages/sales/salesConstants'
 import {
   parseSalesEducationLabels,
   parseSalesProfessionLabels,
@@ -43,6 +43,7 @@ export interface ActiveUsersListUrlState {
   profileCreatedFor: string
   bio: string
   platform: string
+  interestReceived: string
   education: string[]
   profession: string[]
   country: string
@@ -75,6 +76,7 @@ export const defaultActiveUsersListUrlState = (): ActiveUsersListUrlState => ({
   profileCreatedFor: '',
   bio: '',
   platform: '',
+  interestReceived: '',
   education: [],
   profession: [],
   country: '',
@@ -158,6 +160,7 @@ export function parseActiveUsersListSearchParams(searchParams: URLSearchParams):
     profileCreatedFor: parseProfileCreatedForFilter(searchParams.get('profileCreatedFor')),
     bio: parseBioFilter(searchParams.get('bio')),
     platform: parsePlatformFilter(searchParams.get('platform')),
+    interestReceived: parseInterestReceivedFilter(searchParams.get('interestReceived')),
     education: parseSalesEducationLabels(searchParams.getAll('education')),
     profession: parseSalesProfessionLabels(searchParams.getAll('profession')),
     country,
@@ -194,6 +197,7 @@ export function toActiveUsersListSearchParams(state: ActiveUsersListUrlState): U
   if (state.profileCreatedFor.trim()) p.set('profileCreatedFor', state.profileCreatedFor)
   if (state.bio.trim()) p.set('bio', state.bio)
   if (state.platform.trim()) p.set('platform', state.platform)
+  if (state.interestReceived.trim()) p.set('interestReceived', state.interestReceived)
   for (const label of state.education) {
     p.append('education', label)
   }
@@ -240,6 +244,7 @@ export function activeUsersListStateToApiFilters(
     profileCreatedFor: parseProfileCreatedForFilter(parsed.profileCreatedFor) || undefined,
     bio: parseBioFilter(parsed.bio) || undefined,
     platform: parsePlatformFilter(parsed.platform) || undefined,
+    interestReceived: parseInterestReceivedFilter(parsed.interestReceived) || undefined,
     education: parsed.education.length > 0 ? parsed.education : undefined,
     profession: parsed.profession.length > 0 ? parsed.profession : undefined,
     country: parsed.country.trim() || undefined,
