@@ -1,4 +1,4 @@
-import type { CityDistributionStats, GenderSnapshot, GenderTrendPoint } from '@/api/types'
+import type { CityDistributionStats, GenderSnapshot, GenderTrendPoint, PlatformGenderCounts } from '@/api/types'
 import { GENDER_CHART_COLORS } from '@/components/genderMonitoring/genderChartColors'
 
 export interface GenderChartDatum {
@@ -6,6 +6,23 @@ export interface GenderChartDatum {
   label: string
   value: number
   color: string
+}
+
+export interface GenderPlatformInflowRow {
+  bucket: string
+  maleIos: number
+  maleAndroid: number
+  femaleIos: number
+  femaleAndroid: number
+  unknownIos: number
+  unknownAndroid: number
+}
+
+export const EMPTY_PLATFORM_GENDER_COUNTS: PlatformGenderCounts = {
+  male: 0,
+  female: 0,
+  unknown: 0,
+  total: 0,
 }
 
 const PROFILE_STATUS_ORDER = ['APPROVED', 'PENDING', 'REJECTED']
@@ -28,6 +45,31 @@ export function buildProfileStatusRows(byProfileStatus: Record<string, GenderSna
     status,
     ...byProfileStatus[status],
   }))
+}
+
+export function buildGenderPlatformInflowRows(series: GenderTrendPoint[]): GenderPlatformInflowRow[] {
+  return series.map((point) => {
+    const ios = point.ios ?? EMPTY_PLATFORM_GENDER_COUNTS
+    const android = point.android ?? EMPTY_PLATFORM_GENDER_COUNTS
+    return {
+      bucket: point.bucket,
+      maleIos: ios.male,
+      maleAndroid: android.male,
+      femaleIos: ios.female,
+      femaleAndroid: android.female,
+      unknownIos: ios.unknown,
+      unknownAndroid: android.unknown,
+    }
+  })
+}
+
+export function hasPlatformInflowData(series: GenderTrendPoint[]): boolean {
+  return series.some((point) => {
+    const ios = point.ios ?? EMPTY_PLATFORM_GENDER_COUNTS
+    const android = point.android ?? EMPTY_PLATFORM_GENDER_COUNTS
+    const unknown = point.platformUnknown ?? EMPTY_PLATFORM_GENDER_COUNTS
+    return ios.total + android.total + unknown.total > 0
+  })
 }
 
 export function hasTrendData(series: GenderTrendPoint[]): boolean {

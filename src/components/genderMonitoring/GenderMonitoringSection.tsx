@@ -5,6 +5,7 @@ import { CityGenderBarChart } from '@/components/genderMonitoring/CityGenderBarC
 import { FemalePercentTrendChart } from '@/components/genderMonitoring/FemalePercentTrendChart'
 import { GenderInflowStackedBar } from '@/components/genderMonitoring/GenderInflowStackedBar'
 import { GenderPieChart } from '@/components/genderMonitoring/GenderPieChart'
+import { GenderPlatformInflowStackedBar } from '@/components/genderMonitoring/GenderPlatformInflowStackedBar'
 import { GenderSnapshotKpiCards } from '@/components/genderMonitoring/GenderSnapshotKpiCards'
 import { ProfileStatusGenderBar } from '@/components/genderMonitoring/ProfileStatusGenderBar'
 import { Skeleton } from '@/components/ui/skeleton'
@@ -70,6 +71,21 @@ export function GenderMonitoringSection({ query }: GenderMonitoringSectionProps)
       />
 
       <GenderInflowStackedBar series={data.approved.inflowTrend} start={data.start} end={data.end} />
+
+      <div className="grid gap-4 xl:grid-cols-2">
+        <GenderPlatformInflowStackedBar
+          title="Approved inflow by gender × platform"
+          series={data.approved.inflowTrend}
+          start={data.start}
+          end={data.end}
+        />
+        <GenderPlatformInflowStackedBar
+          title="All onboarded inflow by gender × platform"
+          series={data.onboardingComplete.inflowTrend}
+          start={data.start}
+          end={data.end}
+        />
+      </div>
 
       <div className="grid gap-4 xl:grid-cols-2">
         <ProfileStatusGenderBar byProfileStatus={data.onboardingComplete.byProfileStatus} />

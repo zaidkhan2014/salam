@@ -1,5 +1,10 @@
 import { describe, expect, it } from 'vitest'
-import { buildGenderPieData, buildProfileStatusRows } from '@/components/genderMonitoring/genderMonitoringTransforms'
+import {
+  buildGenderPieData,
+  buildGenderPlatformInflowRows,
+  buildProfileStatusRows,
+  hasPlatformInflowData,
+} from '@/components/genderMonitoring/genderMonitoringTransforms'
 
 describe('genderMonitoringTransforms', () => {
   it('buildGenderPieData omits unknown when count is zero', () => {
@@ -62,5 +67,48 @@ describe('genderMonitoringTransforms', () => {
     })
 
     expect(rows.map((row) => row.status)).toEqual(['APPROVED', 'PENDING', 'REJECTED'])
+  })
+
+  it('buildGenderPlatformInflowRows flattens ios/android gender counts', () => {
+    const rows = buildGenderPlatformInflowRows([
+      {
+        bucket: '2026-08-01',
+        male: 3,
+        female: 1,
+        unknown: 0,
+        total: 4,
+        femalePercent: 25,
+        ios: { male: 2, female: 0, unknown: 0, total: 2 },
+        android: { male: 1, female: 1, unknown: 0, total: 2 },
+        platformUnknown: { male: 0, female: 0, unknown: 0, total: 0 },
+      },
+    ])
+
+    expect(rows).toEqual([
+      {
+        bucket: '2026-08-01',
+        maleIos: 2,
+        maleAndroid: 1,
+        femaleIos: 0,
+        femaleAndroid: 1,
+        unknownIos: 0,
+        unknownAndroid: 0,
+      },
+    ])
+    expect(
+      hasPlatformInflowData([
+        {
+          bucket: '2026-08-01',
+          male: 0,
+          female: 0,
+          unknown: 0,
+          total: 0,
+          femalePercent: 0,
+          ios: { male: 0, female: 0, unknown: 0, total: 0 },
+          android: { male: 0, female: 0, unknown: 0, total: 0 },
+          platformUnknown: { male: 0, female: 0, unknown: 0, total: 0 },
+        },
+      ]),
+    ).toBe(false)
   })
 })

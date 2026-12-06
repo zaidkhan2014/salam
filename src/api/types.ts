@@ -266,6 +266,13 @@ export interface AdminLifeTogetherOnboardingResponse {
   lifeTogetherSkipped: GenderSnapshot
 }
 
+export interface PlatformGenderCounts {
+  male: number
+  female: number
+  unknown: number
+  total: number
+}
+
 export interface GenderTrendPoint {
   bucket: string
   male: number
@@ -273,6 +280,10 @@ export interface GenderTrendPoint {
   unknown: number
   total: number
   femalePercent: number
+  /** Populated on inflowTrend; zeros on cumulativeTrend */
+  ios: PlatformGenderCounts
+  android: PlatformGenderCounts
+  platformUnknown: PlatformGenderCounts
 }
 
 export interface GenderCohortStats {
