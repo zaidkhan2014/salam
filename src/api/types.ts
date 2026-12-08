@@ -336,6 +336,24 @@ export interface AdminGeoByGenderResponse {
   end?: string | null
 }
 
+export interface AgeGenderCount {
+  age: number
+  male: number
+  female: number
+  unknown: number
+}
+
+export interface AdminAgeByGenderResponse {
+  maleTotal: number
+  femaleTotal: number
+  unknownTotal: number
+  missingDobCount: number
+  byAge: AgeGenderCount[]
+  /** Echo of the requested onboarding-completed range; absent/null means all-time. */
+  start?: string | null
+  end?: string | null
+}
+
 /** Expected metric keys from `GET …/analytics/otp` (each backed by auth_info timestamps). */
 export type OtpAnalyticsMetricKey = 'otp_requested' | 'otp_success' | 'otp_failed'
 

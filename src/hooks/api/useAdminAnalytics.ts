@@ -3,6 +3,7 @@ import { adminClient } from '@/api/client'
 import { adminEndpoints } from '@/api/endpoints'
 import { cleanQueryParams } from '@/api/params'
 import type {
+  AdminAgeByGenderResponse,
   AdminDayGenderCountsResponse,
   AdminDeletedApprovedByDayResponse,
   AdminGenderMonitoringResponse,
@@ -193,6 +194,19 @@ export function useGeoByGenderMetrics(filters: { start?: string; end?: string } 
     queryFn: async () => {
       const response = await adminClient.get<AdminGeoByGenderResponse>(adminEndpoints.analytics.geoByGender, {
         params: cleanQueryParams({ start: filters.start, end: filters.end, limit }),
+        timeout: ANALYTICS_REQUEST_TIMEOUT_MS,
+      })
+      return response.data
+    },
+  })
+}
+
+export function useAgeByGenderMetrics(filters: { start?: string; end?: string } = {}) {
+  return useQuery({
+    queryKey: ['analytics', 'age-by-gender', filters.start, filters.end],
+    queryFn: async () => {
+      const response = await adminClient.get<AdminAgeByGenderResponse>(adminEndpoints.analytics.ageByGender, {
+        params: cleanQueryParams({ start: filters.start, end: filters.end }),
         timeout: ANALYTICS_REQUEST_TIMEOUT_MS,
       })
       return response.data

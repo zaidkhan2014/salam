@@ -1,9 +1,11 @@
+import { AgeByGenderSection } from '@/components/ageByGender/AgeByGenderSection'
 import { PageHeader } from '@/components/common/PageHeader'
 import { GenderMonitoringSection } from '@/components/genderMonitoring/GenderMonitoringSection'
 import { GeoByGenderSection } from '@/components/geoByGender/GeoByGenderSection'
 import { DateGranularityControls } from '@/components/metrics/DateGranularityControls'
 import { MetricsSection } from '@/components/metrics/MetricsSection'
 import {
+  useAgeByGenderMetrics,
   useDemographicsMetrics,
   useGenderMonitoringMetrics,
   useGeoByGenderMetrics,
@@ -14,6 +16,7 @@ export default function DemographicsPage() {
   const { filters, setFilters } = useAnalyticsFilters('daily')
   const genderMonitoringQuery = useGenderMonitoringMetrics(filters)
   const geoByGenderQuery = useGeoByGenderMetrics({ start: filters.start, end: filters.end }, 50)
+  const ageByGenderQuery = useAgeByGenderMetrics({ start: filters.start, end: filters.end })
   const demographicsQuery = useDemographicsMetrics({
     start: filters.start,
     end: filters.end,
@@ -47,6 +50,15 @@ export default function DemographicsPage() {
           in the selected date range.
         </p>
         <GeoByGenderSection query={geoByGenderQuery} />
+      </div>
+
+      <div className="space-y-3 border-t border-slate-200 pt-6">
+        <h2 className="text-lg font-semibold text-slate-900">Age by gender</h2>
+        <p className="text-sm text-slate-600">
+          Exact age counts for Male and Female among onboarded + approved profiles. Use the date range to limit by
+          onboarding completed time (omit for all-time). Spot outlier ages to adjust campaigns.
+        </p>
+        <AgeByGenderSection query={ageByGenderQuery} />
       </div>
 
       <div className="space-y-3 border-t border-slate-200 pt-6">

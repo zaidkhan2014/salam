@@ -11,6 +11,7 @@ describe('adminEndpoints', () => {
     expect(adminEndpoints.analytics.overview).toBe('/api/admin/analytics/overview')
     expect(adminEndpoints.analytics.genderMonitoring).toBe('/api/admin/analytics/gender-monitoring')
     expect(adminEndpoints.analytics.geoByGender).toBe('/api/admin/analytics/geo-by-gender')
+    expect(adminEndpoints.analytics.ageByGender).toBe('/api/admin/analytics/age-by-gender')
     expect(adminEndpoints.analytics.onboardingDropoffWithMedia).toBe(
       '/api/admin/analytics/onboarding-dropoff-with-media',
     )
