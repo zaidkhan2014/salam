@@ -56,6 +56,14 @@ describe('adminEndpoints', () => {
       '/api/admin/users/user-1/force-approve-review',
     )
     expect(adminEndpoints.users.nonIndianOnboarded).toBe('/api/admin/users/non-indian-onboarded')
+    expect(adminEndpoints.users.subscribedPhotoAudit).toBe('/api/admin/users/subscribed-photo-audit')
+    expect(adminEndpoints.users.ban('user-1')).toBe('/api/admin/users/user-1/ban')
+  })
+
+  it('creates feed endpoints', () => {
+    expect(adminEndpoints.feed.whatsappSameDaySubscribers).toBe(
+      '/api/admin/feed/whatsapp/same-day-subscribers',
+    )
   })
 
   it('creates report endpoints', () => {

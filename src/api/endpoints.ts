@@ -46,6 +46,11 @@ export const adminEndpoints = {
     reviewQueue: `${ADMIN_API_BASE}/users/review-queue`,
     forceApproveReview: (userId: string) => `${ADMIN_API_BASE}/users/${userId}/force-approve-review`,
     nonIndianOnboarded: `${ADMIN_API_BASE}/users/non-indian-onboarded`,
+    subscribedPhotoAudit: `${ADMIN_API_BASE}/users/subscribed-photo-audit`,
+    ban: (userId: string) => `${ADMIN_API_BASE}/users/${userId}/ban`,
+  },
+  feed: {
+    whatsappSameDaySubscribers: `${ADMIN_API_BASE}/feed/whatsapp/same-day-subscribers`,
   },
   reports: {
     list: `${ADMIN_API_BASE}/reports`,

@@ -690,6 +690,67 @@ export interface NonIndianOnboardedFilters {
   size?: number
 }
 
+/** Subscribed users with current primary gallery photo + live selfie (fraud review). */
+export interface AdminSubscribedPhotoAuditItem {
+  userId: string
+  memberId: string | null
+  phone: string | null
+  fullName: string | null
+  gender: string | null
+  city: string | null
+  state: string | null
+  country: string | null
+  profileStatus: string | null
+  accountStatus: string | null
+  subscribed: boolean
+  verifiedProfile: boolean
+  faceSimilarity: number | null
+  primaryPhotoPublicId: string | null
+  primaryPhotoUrl: string | null
+  liveSelfiePublicId: string | null
+  liveSelfieUrl: string | null
+  liveSelfieUploadedAt: IsoInstant | null
+  createdAt: IsoInstant | null
+}
+
+export interface AdminSubscribedPhotoAuditResponse {
+  items: AdminSubscribedPhotoAuditItem[]
+  page: number
+  size: number
+  total: number
+}
+
+export interface SubscribedPhotoAuditFilters {
+  query?: string
+  gender?: string
+  accountStatus?: AccountStatus
+  hasLiveSelfie?: boolean
+  page?: number
+  size?: number
+}
+
+export interface AdminBanUserResponse {
+  userId: string
+  previousAccountStatus: string | null
+  accountStatus: string | null
+  alreadyBanned: boolean
+}
+
+/** Live Redis pulse: WhatsApp interest slot keys overlapping same-IST-day subscription start. */
+export interface AdminWhatsAppSameDaySubscriberItem {
+  userId: string
+  interestDate: string
+  subscribedAt: IsoInstant
+  planId: string | null
+  planName: string | null
+}
+
+export interface AdminWhatsAppSameDaySubscribersResponse {
+  whatsappRecipients: number
+  sameDaySubscribers: number
+  items: AdminWhatsAppSameDaySubscriberItem[]
+}
+
 // --- Admin chat conversations ---
 
 export interface AdminChatParticipantCard {

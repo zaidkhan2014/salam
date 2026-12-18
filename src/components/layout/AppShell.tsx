@@ -28,6 +28,8 @@ import {
   UserX,
   UsersRound,
   LineChart,
+  Images,
+  MessageCircle,
 } from 'lucide-react'
 import { useAuth } from '@/features/auth/useAuth'
 import { isSalesAgent } from '@/features/auth/session'
@@ -57,6 +59,8 @@ const links = [
   { to: routes.likes, label: 'Likes', icon: ThumbsUp },
   { to: routes.users, label: 'Users', icon: Users },
   { to: routes.nonIndianOnboarded, label: 'Non-Indian Onboarded', icon: Globe },
+  { to: routes.subscribedPhotoAudit, label: 'Subscribed Photo Audit', icon: Images },
+  { to: routes.whatsappSameDay, label: 'WhatsApp Same-Day', icon: MessageCircle },
   { to: routes.reviewQueue, label: 'Review Queue', icon: UserCheck },
   { to: routes.reports, label: 'Reports', icon: ClipboardList },
   { to: routes.sales, label: 'Sales', icon: Database },

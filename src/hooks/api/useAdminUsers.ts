@@ -3,13 +3,16 @@ import { adminClient } from '@/api/client'
 import { adminEndpoints } from '@/api/endpoints'
 import { cleanQueryParams } from '@/api/params'
 import type {
+  AdminBanUserResponse,
   AdminForceApproveReviewResponse,
   AdminNonIndianOnboardedResponse,
   AdminReviewQueueResponse,
+  AdminSubscribedPhotoAuditResponse,
   AdminUserDetailResponse,
   AdminUserSearchResponse,
   NonIndianOnboardedFilters,
   ReviewQueueFilters,
+  SubscribedPhotoAuditFilters,
   UserSearchFilters,
 } from '@/api/types'
 
@@ -107,6 +110,35 @@ export function useForceApproveReview() {
       if (data.success) {
         void queryClient.invalidateQueries({ queryKey: ['admin-review-queue'] })
       }
+    },
+  })
+}
+
+export function useAdminSubscribedPhotoAudit(filters: SubscribedPhotoAuditFilters) {
+  return useQuery({
+    queryKey: ['admin-subscribed-photo-audit', filters],
+    queryFn: async () => {
+      const response = await adminClient.get<AdminSubscribedPhotoAuditResponse>(
+        adminEndpoints.users.subscribedPhotoAudit,
+        {
+          params: cleanQueryParams(filters),
+        },
+      )
+      return response.data
+    },
+  })
+}
+
+export function useBanUser() {
+  const queryClient = useQueryClient()
+  return useMutation({
+    mutationFn: async (userId: string) => {
+      const response = await adminClient.post<AdminBanUserResponse>(adminEndpoints.users.ban(userId))
+      return response.data
+    },
+    onSuccess: () => {
+      void queryClient.invalidateQueries({ queryKey: ['admin-subscribed-photo-audit'] })
+      void queryClient.invalidateQueries({ queryKey: ['admin-user-detail'] })
     },
   })
 }

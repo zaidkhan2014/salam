@@ -21,6 +21,8 @@ export const routes = {
   users: '/users',
   nonIndianOnboarded: '/non-indian-onboarded',
   userDetail: (userId: string) => `/users/${userId}`,
+  subscribedPhotoAudit: '/subscribed-photo-audit',
+  whatsappSameDay: '/whatsapp-same-day',
   reviewQueue: '/review-queue',
   reports: '/reports',
   reportDetail: (reportId: string) => `/reports/${reportId}`,

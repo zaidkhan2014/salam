@@ -27,6 +27,12 @@ const LikesPage = lazy(() => import('@/pages/likes/LikesPage'))
 const UsersPage = lazy(() => import('@/pages/users/UsersPage'))
 const NonIndianOnboardedPage = lazy(() => import('@/pages/non-indian-onboarded/NonIndianOnboardedPage'))
 const UserDetailPage = lazy(() => import('@/pages/users/UserDetailPage'))
+const SubscribedPhotoAuditPage = lazy(
+  () => import('@/pages/subscribed-photo-audit/SubscribedPhotoAuditPage'),
+)
+const WhatsAppSameDaySubscribersPage = lazy(
+  () => import('@/pages/whatsapp-same-day/WhatsAppSameDaySubscribersPage'),
+)
 const ReviewQueuePage = lazy(() => import('@/pages/review-queue/ReviewQueuePage'))
 const ReportsPage = lazy(() => import('@/pages/reports/ReportsPage'))
 const ReportDetailPage = lazy(() => import('@/pages/reports/ReportDetailPage'))
@@ -111,6 +117,8 @@ export const router = createBrowserRouter([
           { path: routes.users.slice(1), element: <UsersPage /> },
           { path: routes.nonIndianOnboarded.slice(1), element: <NonIndianOnboardedPage /> },
           { path: 'users/:userId', element: <UserDetailPage /> },
+          { path: routes.subscribedPhotoAudit.slice(1), element: <SubscribedPhotoAuditPage /> },
+          { path: routes.whatsappSameDay.slice(1), element: <WhatsAppSameDaySubscribersPage /> },
           { path: routes.reviewQueue.slice(1), element: <ReviewQueuePage /> },
           { path: routes.reports.slice(1), element: <ReportsPage /> },
           { path: 'reports/:reportId', element: <ReportDetailPage /> },
