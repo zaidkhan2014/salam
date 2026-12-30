@@ -92,8 +92,16 @@ export function PlanHoldersChart({ data }: PlanHoldersChartProps) {
                     {productLabel(plan)}
                   </span>
                 </span>
-                <span className="shrink-0 font-medium text-slate-900">
+                <span className="shrink-0 text-right font-medium text-slate-900">
                   {formatNumber(plan.count)} ({formatNumber(plan.sharePercent)}%)
+                  <span className="mt-0.5 block text-xs font-normal text-slate-500">
+                    iOS {formatNumber(plan.appStoreCount ?? 0)} · Play{' '}
+                    {formatNumber(plan.playStoreCount ?? 0)} · Razorpay{' '}
+                    {formatNumber(plan.razorpayCount ?? 0)}
+                    {(plan.bankTransferCount ?? 0) > 0
+                      ? ` · Bank ${formatNumber(plan.bankTransferCount ?? 0)}`
+                      : ''}
+                  </span>
                 </span>
               </li>
             ))}

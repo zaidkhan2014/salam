@@ -9,12 +9,19 @@ const METRIC_TITLE_OVERRIDES: Record<string, string> = {
   onboarding_completed_approved_ios: 'Onboarding completed approved (iOS)',
   onboarding_completed_approved_android: 'Onboarding completed approved (Android)',
   onboarding_completed_approved_unknown: 'Onboarding completed approved (Unknown platform)',
+  razorpay_charge_kind: 'Razorpay charge kind',
+  revenue_inr: 'Revenue (INR)',
+  subscription_purchases: 'Subscription purchases',
 }
 
 const BREAKDOWN_KEY_OVERRIDES: Record<string, string> = {
   IOS: 'iOS',
   ANDROID: 'Android',
   UNKNOWN: 'Unknown',
+  INITIAL: 'Initial',
+  RENEWAL: 'Renewal',
+  REPLACEMENT: 'Replacement',
+  UPI: 'UPI',
 }
 
 function titleCaseFromSnakeCase(key: string): string {

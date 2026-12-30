@@ -109,6 +109,10 @@ export function PlanPaidEventsChart({ data }: PlanPaidEventsChartProps) {
                 <span className="shrink-0 text-right font-medium text-slate-900">
                   {formatNumber(plan.initialPurchaseCount)} init · {formatNumber(plan.renewalCount)}{' '}
                   renew
+                  <span className="mt-0.5 block text-xs font-normal text-slate-500">
+                    Store {formatNumber(plan.storeInitialPurchaseCount ?? 0)} init · Razorpay{' '}
+                    {formatNumber(plan.razorpayInitialPurchaseCount ?? 0)} init
+                  </span>
                 </span>
               </li>
             ))}

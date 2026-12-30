@@ -38,6 +38,26 @@ vi.mock('@/hooks/api/useAdminAnalytics', () => ({
       iosPartnerNetRevenue: 21.61,
       androidAmountExGst: 25.42,
       partnerNetTotal: 47.03,
+      razorpay: {
+        newSubscriptionCount: 2,
+        renewalCount: 1,
+        replacementCount: 1,
+        totalPaidEvents: 3,
+        grossRevenue: 50,
+        razorpayFee: 5,
+        razorpayTax: 0.9,
+        netAfterRazorpayFee: 45,
+        amountExGst: 42.37,
+        feeMissingCount: 0,
+        methodBreakdown: [{ key: 'upi', value: 3 }],
+      },
+      combined: {
+        newSubscriptionCount: 4,
+        renewalCount: 5,
+        totalPaidEvents: 9,
+        grossRevenue: 109.99,
+        netRevenue: 95.99,
+      },
       series: [
         {
           bucket: '2026-11-01',
@@ -45,6 +65,10 @@ vi.mock('@/hooks/api/useAdminAnalytics', () => ({
           renewals: 1,
           grossRevenue: 29.99,
           netRevenue: 25.49,
+          razorpayNewSubscriptions: 2,
+          razorpayRenewals: 0,
+          razorpayGrossRevenue: 50,
+          razorpayNetRevenue: 45,
         },
         {
           bucket: '2026-11-02',
@@ -52,6 +76,10 @@ vi.mock('@/hooks/api/useAdminAnalytics', () => ({
           renewals: 3,
           grossRevenue: 30,
           netRevenue: 25.5,
+          razorpayNewSubscriptions: 0,
+          razorpayRenewals: 1,
+          razorpayGrossRevenue: 0,
+          razorpayNetRevenue: 0,
         },
       ],
     },
@@ -78,6 +106,11 @@ vi.mock('@/hooks/api/useAdminAnalytics', () => ({
           productId: null,
           count: 7,
           sharePercent: 70,
+          appStoreCount: 4,
+          playStoreCount: 1,
+          razorpayCount: 2,
+          bankTransferCount: 0,
+          unknownStoreCount: 0,
           series: [
             { bucket: '2026-11-01', count: 4 },
             { bucket: '2026-11-02', count: 3 },
@@ -113,6 +146,10 @@ vi.mock('@/hooks/api/useAdminAnalytics', () => ({
           totalPaidEvents: 8,
           initialSharePercent: 100,
           renewalSharePercent: 100,
+          storeInitialPurchaseCount: 3,
+          storeRenewalCount: 2,
+          razorpayInitialPurchaseCount: 2,
+          razorpayRenewalCount: 1,
           series: [
             { bucket: '2026-11-01', initialPurchaseCount: 2, renewalCount: 1, totalPaidEvents: 3 },
             { bucket: '2026-11-02', initialPurchaseCount: 3, renewalCount: 2, totalPaidEvents: 5 },
@@ -135,15 +172,19 @@ vi.mock('@/hooks/useAnalyticsFilters', () => ({
 }))
 
 describe('RevenuePage', () => {
-  it('renders Razorpay, Store IAP, and plan popularity sections', () => {
+  it('renders Razorpay, Store IAP, combined, and plan popularity sections', () => {
     render(<RevenuePage />)
     expect(screen.getByRole('heading', { name: 'Revenue' })).toBeInTheDocument()
-    expect(screen.getByRole('heading', { name: 'Razorpay / payments' })).toBeInTheDocument()
+    expect(screen.getByRole('heading', { name: 'Combined' })).toBeInTheDocument()
+    expect(screen.getByRole('heading', { name: 'Razorpay (UPI / alternative billing)' })).toBeInTheDocument()
     expect(screen.getByRole('heading', { name: 'Store IAP (RevenueCat)' })).toBeInTheDocument()
     expect(screen.getByRole('heading', { name: 'Plan popularity' })).toBeInTheDocument()
     expect(screen.getByText('New subscriptions')).toBeInTheDocument()
     expect(screen.getByText('Gross revenue')).toBeInTheDocument()
+    expect(screen.getByText('Razorpay gross')).toBeInTheDocument()
+    expect(screen.getByText('Combined gross')).toBeInTheDocument()
     expect(screen.getByText('Plan holders')).toBeInTheDocument()
     expect(screen.getByText('Paid events by plan')).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: 'All' })).toBeInTheDocument()
   })
 })

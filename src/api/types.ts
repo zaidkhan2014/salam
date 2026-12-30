@@ -68,11 +68,39 @@ export interface AdminMetricsResponse {
   metrics: AdminMetricCard[]
 }
 
+export type AdminPaymentChannel = 'ALL' | 'STORE' | 'RAZORPAY'
+
 /** Store IAP series point from RevenueCat (`/analytics/subscription-revenue-breakdown`). */
 export interface AdminSubscriptionRevenuePoint {
   bucket: string
   newSubscriptions: number
   renewals: number
+  grossRevenue: number
+  netRevenue: number
+  razorpayNewSubscriptions?: number
+  razorpayRenewals?: number
+  razorpayGrossRevenue?: number
+  razorpayNetRevenue?: number
+}
+
+export interface AdminRazorpayRevenueChannel {
+  newSubscriptionCount: number
+  renewalCount: number
+  replacementCount: number
+  totalPaidEvents: number
+  grossRevenue: number
+  razorpayFee: number
+  razorpayTax: number
+  netAfterRazorpayFee: number
+  amountExGst: number
+  feeMissingCount: number
+  methodBreakdown: AdminBreakdownItem[]
+}
+
+export interface AdminCombinedRevenueTotals {
+  newSubscriptionCount: number
+  renewalCount: number
+  totalPaidEvents: number
   grossRevenue: number
   netRevenue: number
 }
@@ -111,6 +139,8 @@ export interface AdminSubscriptionRevenueBreakdownResponse {
   /** iosPartnerNetRevenue + androidAmountExGst */
   partnerNetTotal: number
   series: AdminSubscriptionRevenuePoint[]
+  razorpay?: AdminRazorpayRevenueChannel
+  combined?: AdminCombinedRevenueTotals
 }
 
 export interface GenderSnapshot {
@@ -194,6 +224,11 @@ export interface AdminPlanHolderItem {
   productId: string | null
   count: number
   sharePercent: number
+  appStoreCount?: number
+  playStoreCount?: number
+  razorpayCount?: number
+  bankTransferCount?: number
+  unknownStoreCount?: number
   series: AdminPlanHolderSeriesPoint[]
 }
 
@@ -226,6 +261,10 @@ export interface AdminPlanPaidEventsItem {
   totalPaidEvents: number
   initialSharePercent: number
   renewalSharePercent: number
+  storeInitialPurchaseCount?: number
+  storeRenewalCount?: number
+  razorpayInitialPurchaseCount?: number
+  razorpayRenewalCount?: number
   series: AdminPlanPaidEventsSeriesPoint[]
 }
 
@@ -245,6 +284,7 @@ export interface PlanPopularityFilters {
   start?: IsoInstant
   end?: IsoInstant
   granularity?: GranularityInput
+  channel?: AdminPaymentChannel
 }
 
 export interface DayGenderCountsFilters {

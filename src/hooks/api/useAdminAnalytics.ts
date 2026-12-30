@@ -67,7 +67,7 @@ export function useRevenueMetrics(filters: AnalyticsFilters) {
   })
 }
 
-/** Store IAP new vs renewal breakdown from RevenueCat. */
+/** Store IAP new vs renewal breakdown from RevenueCat, plus nested Razorpay/combined. */
 export function useSubscriptionRevenueBreakdown(filters: AnalyticsFilters) {
   return useQuery({
     queryKey: ['analytics', 'subscription-revenue-breakdown', filters],
@@ -101,7 +101,7 @@ export function usePlanHoldersByPlan(filters: PlanPopularityFilters) {
   })
 }
 
-/** PRODUCTION INITIAL_PURCHASE vs RENEWAL counts by plan. Omit start/end for last 7 days. */
+/** INITIAL vs RENEWAL counts by plan (store IAP + Razorpay). Omit start/end for last 7 days. */
 export function usePlanPaidEventsByPlan(filters: PlanPopularityFilters) {
   return useQuery({
     queryKey: ['analytics', 'plan-paid-events-by-plan', filters],

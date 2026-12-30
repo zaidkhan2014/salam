@@ -11,6 +11,12 @@ export function hasSubscriptionRevenueSeries(series: AdminSubscriptionRevenuePoi
   )
 }
 
+export function hasCombinedRevenueSeries(series: AdminSubscriptionRevenuePoint[]): boolean {
+  return series.some(
+    (point) => point.grossRevenue > 0 || (point.razorpayGrossRevenue ?? 0) > 0,
+  )
+}
+
 export function formatInr(value: number): string {
   return `₹${formatNumber(value)}`
 }
