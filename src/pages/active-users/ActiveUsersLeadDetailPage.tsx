@@ -8,7 +8,7 @@ import { UserLink } from '@/components/common/UserLink'
 import { CopyBiodataPromptButton } from '@/components/sales/CopyBiodataPromptButton'
 import { DownloadAllImagesButton } from '@/components/sales/DownloadAllImagesButton'
 import { DownloadBiodataPdfButton } from '@/components/sales/DownloadBiodataPdfButton'
-import { BankTransferSubscribeCard } from '@/components/subscriptions/BankTransferSubscribeCard'
+import { RazorpayCheckoutCard } from '@/components/subscriptions/RazorpayCheckoutCard'
 import { UserProfileDetailSections } from '@/components/users/UserProfileDetailSections'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
@@ -242,7 +242,7 @@ export default function ActiveUsersLeadDetailPage() {
             </div>
           </div>
 
-          <BankTransferSubscribeCard userId={userId ?? ''} />
+          <RazorpayCheckoutCard userId={userId ?? ''} />
 
           <Card className="min-w-0">
             <CardHeader className="flex flex-wrap items-center justify-between gap-2">

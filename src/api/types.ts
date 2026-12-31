@@ -1526,19 +1526,23 @@ export interface SalesActivitiesFilters {
   size?: number
 }
 
-/** Paywall v2 plan as returned by `GET /api/admin/subscriptions/plans`. */
+/** Razorpay checkout plan as returned by `GET /api/admin/subscriptions/plans`. */
 export interface AdminSubscriptionPlan {
   id: string
   tierCode: string | null
   name: string
-  billingPeriod: 'WEEKLY' | 'MONTHLY' | string
+  billingPeriod: 'WEEKLY' | 'MONTHLY' | 'QUARTERLY' | string
   billingPeriodCount: number
   displayOrder: number
   tierRank: number
+  salesOnly?: boolean
+  priceInPaise?: number | null
+  currency?: string | null
+  verifiedContactsLimit?: number
 }
 
 export interface AdminSubscriptionPlanPeriod {
-  period: 'WEEKLY' | 'MONTHLY' | string
+  period: 'WEEKLY' | 'MONTHLY' | 'QUARTERLY' | string
   plans: AdminSubscriptionPlan[]
 }
 
@@ -1566,4 +1570,19 @@ export interface AdminSubscriptionGrantResponse {
   verifiedContactsRemaining: number
   lifeTogetherAnalysisRemaining: number
   subscribed: boolean
+}
+
+export interface AdminRazorpayCheckoutRequest {
+  planId: string
+}
+
+export interface AdminRazorpayCheckoutResponse {
+  planId: string
+  planName: string | null
+  razorpaySubscriptionId: string
+  shortUrl: string | null
+  amountInPaise: number | null
+  currency: string
+  status: string
+  reused: boolean
 }

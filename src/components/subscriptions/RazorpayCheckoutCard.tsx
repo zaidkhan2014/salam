@@ -2,37 +2,47 @@ import { useMemo, useState } from 'react'
 import { Alert } from '@/components/ui/alert'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
-import { Input } from '@/components/ui/input'
 import { Select } from '@/components/ui/select'
-import type { AdminSubscriptionGrantResponse } from '@/api/types'
-import { useAdminGrantablePlans, useGrantBankTransfer } from '@/hooks/api/useAdminSubscriptions'
-import { formatDateTime } from '@/utils/format'
+import type { AdminRazorpayCheckoutResponse, AdminSubscriptionPlan } from '@/api/types'
+import { useAdminGrantablePlans, useAdminRazorpayCheckout, useCreateAdminRazorpayCheckout } from '@/hooks/api/useAdminSubscriptions'
 
 const PERIOD_LABELS: Record<string, string> = {
   WEEKLY: 'Weekly',
   MONTHLY: 'Monthly',
+  QUARTERLY: '3-month',
 }
 
-interface BankTransferSubscribeCardProps {
+interface RazorpayCheckoutCardProps {
   userId: string
   className?: string
 }
 
+function formatInrPaise(paise: number | null | undefined): string | null {
+  if (paise == null || Number.isNaN(paise)) return null
+  return `₹${(paise / 100).toLocaleString('en-IN')}`
+}
+
+function planOptionLabel(plan: AdminSubscriptionPlan): string {
+  const price = formatInrPaise(plan.priceInPaise ?? null)
+  const contacts =
+    plan.verifiedContactsLimit != null ? `${plan.verifiedContactsLimit} contacts` : null
+  const extras = [price, contacts].filter(Boolean).join(' · ')
+  return extras ? `${plan.name} — ${extras}` : plan.name
+}
+
 /**
- * Subscribes a user via bank transfer (`POST /api/admin/subscriptions/{userId}/grant`). Plans come from the
- * paywall (Weekly / Monthly x Basic / Plus / Serious). Without an end date the backend ends the grant after one
- * billing period.
+ * Creates a Razorpay hosted payment link (`POST /api/admin/subscriptions/{userId}/razorpay-checkout`).
+ * Does not grant access until the customer pays.
  */
-export function BankTransferSubscribeCard({ userId, className }: BankTransferSubscribeCardProps) {
+export function RazorpayCheckoutCard({ userId, className }: RazorpayCheckoutCardProps) {
   const plansQuery = useAdminGrantablePlans()
-  const grant = useGrantBankTransfer(userId)
+  const existingQuery = useAdminRazorpayCheckout(userId)
+  const createLink = useCreateAdminRazorpayCheckout(userId)
 
   const [period, setPeriod] = useState('')
   const [planId, setPlanId] = useState('')
-  const [reference, setReference] = useState('')
-  const [note, setNote] = useState('')
   const [error, setError] = useState<string | null>(null)
-  const [result, setResult] = useState<AdminSubscriptionGrantResponse | null>(null)
+  const [copied, setCopied] = useState(false)
 
   const periods = useMemo(
     () => (plansQuery.data?.periods ?? []).filter((group) => group.plans.length > 0),
@@ -47,32 +57,38 @@ export function BankTransferSubscribeCard({ userId, className }: BankTransferSub
     [periods, activePeriod],
   )
   const selectedPlan = planOptions.find((plan) => plan.id === planId) ?? null
+  const checkout: AdminRazorpayCheckoutResponse | null = createLink.data ?? existingQuery.data ?? null
 
-  async function handleGrant() {
+  async function handleGenerate() {
     if (!selectedPlan) return
     const periodLabel = PERIOD_LABELS[activePeriod] ?? activePeriod
     const confirmed = window.confirm(
-      `Subscribe user ${userId} to ${selectedPlan.name} (${periodLabel}) via bank transfer? This gives them paid access.`,
+      `Generate a Razorpay payment link for user ${userId} on ${selectedPlan.name} (${periodLabel})? They are not subscribed until they pay.`,
     )
     if (!confirmed) return
     setError(null)
-    setResult(null)
+    setCopied(false)
     try {
-      const response = await grant.mutateAsync({
-        planId: selectedPlan.id,
-        reference: reference.trim() || undefined,
-        note: note.trim() || undefined,
-      })
-      setResult(response)
+      await createLink.mutateAsync({ planId: selectedPlan.id })
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'Failed to grant subscription')
+      setError(err instanceof Error ? err.message : 'Failed to generate payment link')
+    }
+  }
+
+  async function handleCopy(url: string) {
+    try {
+      await navigator.clipboard.writeText(url)
+      setCopied(true)
+    } catch {
+      setCopied(false)
+      setError('Could not copy link')
     }
   }
 
   return (
     <Card className={className}>
       <CardHeader>
-        <CardTitle>Subscribe via bank transfer</CardTitle>
+        <CardTitle>Razorpay payment link</CardTitle>
       </CardHeader>
       <CardContent className="space-y-3 text-sm">
         {plansQuery.isLoading ? <p className="text-slate-500">Loading plans...</p> : null}
@@ -86,15 +102,15 @@ export function BankTransferSubscribeCard({ userId, className }: BankTransferSub
           <>
             <div className="grid gap-3 sm:grid-cols-2">
               <label className="block text-slate-600">
-                <span className="mb-1 block font-medium text-slate-800">Paywall</span>
+                <span className="mb-1 block font-medium text-slate-800">Billing period</span>
                 <Select
-                  aria-label="Paywall period"
+                  aria-label="Billing period"
                   value={activePeriod}
                   onChange={(event) => {
                     setPeriod(event.target.value)
                     setPlanId('')
                   }}
-                  disabled={grant.isPending}
+                  disabled={createLink.isPending}
                 >
                   {periods.map((group) => (
                     <option key={group.period} value={group.period}>
@@ -109,43 +125,39 @@ export function BankTransferSubscribeCard({ userId, className }: BankTransferSub
                   aria-label="Plan"
                   value={planId}
                   onChange={(event) => setPlanId(event.target.value)}
-                  disabled={grant.isPending}
+                  disabled={createLink.isPending}
                 >
                   <option value="">Select plan</option>
                   {planOptions.map((plan) => (
                     <option key={plan.id} value={plan.id}>
-                      {plan.name}
+                      {planOptionLabel(plan)}
                     </option>
                   ))}
                 </Select>
               </label>
             </div>
-            <div className="grid gap-3 sm:grid-cols-2">
-              <Input
-                aria-label="Payment reference"
-                placeholder="Payment reference / UTR (optional)"
-                value={reference}
-                onChange={(event) => setReference(event.target.value)}
-                disabled={grant.isPending}
-              />
-              <Input
-                aria-label="Note"
-                placeholder="Note (optional)"
-                value={note}
-                onChange={(event) => setNote(event.target.value)}
-                disabled={grant.isPending}
-              />
-            </div>
-            <Button onClick={() => void handleGrant()} disabled={!selectedPlan || grant.isPending}>
-              {grant.isPending ? 'Granting...' : 'Grant subscription'}
+            <Button onClick={() => void handleGenerate()} disabled={!selectedPlan || createLink.isPending}>
+              {createLink.isPending ? 'Generating...' : 'Generate payment link'}
             </Button>
           </>
         ) : null}
 
         {error ? <Alert className="border-red-200 bg-red-50 text-red-700">{error}</Alert> : null}
-        {result ? (
+
+        {checkout?.shortUrl ? (
           <Alert className="border-emerald-200 bg-emerald-50 text-emerald-800">
-            Subscribed to {result.planName} until {formatDateTime(result.endAt)}.
+            <p>
+              {checkout.reused ? 'Existing unpaid link' : 'Payment link'} for {checkout.planName ?? checkout.planId}{' '}
+              ({checkout.status ?? 'CREATED'}).
+            </p>
+            <p className="mt-1 break-all font-mono text-xs">{checkout.shortUrl}</p>
+            <Button
+              className="mt-2"
+              variant="outline"
+              onClick={() => void handleCopy(checkout.shortUrl as string)}
+            >
+              {copied ? 'Copied' : 'Copy link'}
+            </Button>
           </Alert>
         ) : null}
       </CardContent>

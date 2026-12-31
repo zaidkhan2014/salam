@@ -2,7 +2,7 @@ import { Link, useParams } from 'react-router-dom'
 import type { ReactNode } from 'react'
 import { PageHeader } from '@/components/common/PageHeader'
 import { QueryFeedback } from '@/components/common/QueryFeedback'
-import { BankTransferSubscribeCard } from '@/components/subscriptions/BankTransferSubscribeCard'
+import { RazorpayCheckoutCard } from '@/components/subscriptions/RazorpayCheckoutCard'
 import { UserProfileDetailSections } from '@/components/users/UserProfileDetailSections'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { Skeleton } from '@/components/ui/skeleton'
@@ -83,7 +83,7 @@ export default function UserDetailPage() {
               <Row label="Last activity" value={formatDateTime(query.data.lastActivityAt)} />
             </CardContent>
           </Card>
-          <BankTransferSubscribeCard userId={userId ?? ''} className="lg:col-span-2" />
+          <RazorpayCheckoutCard userId={userId ?? ''} className="lg:col-span-2" />
           <Card className="lg:col-span-2">
             <CardHeader>
               <CardTitle>Nested Profile Snapshot</CardTitle>

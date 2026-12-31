@@ -124,6 +124,7 @@ export const adminEndpoints = {
   subscriptions: {
     plans: `${ADMIN_API_BASE}/subscriptions/plans`,
     grant: (userId: string) => `${ADMIN_API_BASE}/subscriptions/${userId}/grant`,
+    razorpayCheckout: (userId: string) => `${ADMIN_API_BASE}/subscriptions/${userId}/razorpay-checkout`,
   },
   vip: {
     leads: `${ADMIN_API_BASE}/vip/leads`,

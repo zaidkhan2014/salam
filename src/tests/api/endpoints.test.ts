@@ -2,9 +2,12 @@ import { describe, expect, it } from 'vitest'
 import { adminEndpoints } from '@/api/endpoints'
 
 describe('adminEndpoints', () => {
-  it('exposes bank-transfer subscription endpoints', () => {
+  it('exposes subscription checkout endpoints', () => {
     expect(adminEndpoints.subscriptions.plans).toBe('/api/admin/subscriptions/plans')
     expect(adminEndpoints.subscriptions.grant('u1')).toBe('/api/admin/subscriptions/u1/grant')
+    expect(adminEndpoints.subscriptions.razorpayCheckout('u1')).toBe(
+      '/api/admin/subscriptions/u1/razorpay-checkout',
+    )
   })
 
   it('exposes analytics endpoints', () => {

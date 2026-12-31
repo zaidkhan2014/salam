@@ -1,13 +1,14 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
+import { isAxiosError } from 'axios'
 import { adminClient } from '@/api/client'
 import { adminEndpoints } from '@/api/endpoints'
 import type {
-  AdminGrantSubscriptionRequest,
-  AdminSubscriptionGrantResponse,
+  AdminRazorpayCheckoutRequest,
+  AdminRazorpayCheckoutResponse,
   AdminSubscriptionPlansResponse,
 } from '@/api/types'
 
-/** Paywall plans change rarely, so keep them for a while. */
+/** Paywall + sales Razorpay plans change rarely, so keep them for a while. */
 export function useAdminGrantablePlans() {
   return useQuery({
     queryKey: ['admin-subscription-plans'],
@@ -27,17 +28,38 @@ const DETAIL_QUERY_KEYS = [
   'admin-vip-lead-detail',
 ] as const
 
-export function useGrantBankTransfer(userId: string) {
+export function useAdminRazorpayCheckout(userId: string) {
+  return useQuery({
+    queryKey: ['admin-razorpay-checkout', userId],
+    enabled: Boolean(userId),
+    queryFn: async () => {
+      try {
+        const response = await adminClient.get<AdminRazorpayCheckoutResponse>(
+          adminEndpoints.subscriptions.razorpayCheckout(userId),
+        )
+        return response.data
+      } catch (err) {
+        if (isAxiosError(err) && err.response?.status === 404) {
+          return null
+        }
+        throw err
+      }
+    },
+  })
+}
+
+export function useCreateAdminRazorpayCheckout(userId: string) {
   const queryClient = useQueryClient()
   return useMutation({
-    mutationFn: async (body: AdminGrantSubscriptionRequest) => {
-      const response = await adminClient.post<AdminSubscriptionGrantResponse>(
-        adminEndpoints.subscriptions.grant(userId),
+    mutationFn: async (body: AdminRazorpayCheckoutRequest) => {
+      const response = await adminClient.post<AdminRazorpayCheckoutResponse>(
+        adminEndpoints.subscriptions.razorpayCheckout(userId),
         body,
       )
       return response.data
     },
-    onSuccess: () => {
+    onSuccess: (data) => {
+      queryClient.setQueryData(['admin-razorpay-checkout', userId], data)
       for (const key of DETAIL_QUERY_KEYS) {
         void queryClient.invalidateQueries({ queryKey: [key, userId] })
       }
